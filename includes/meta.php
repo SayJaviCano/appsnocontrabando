@@ -378,6 +378,9 @@ $pagina_nocontrabando = str_replace ("appsnocontrabando.com", "nocontrabando.com
 
 $meta_description = rip_tags($meta_description);
 
+// Dominio de app: no indexar en buscadores (el canónico público es nocontrabando.com)
+header('X-Robots-Tag: noindex, nofollow', true);
+
 ?>
 <!doctype html>
 <html lang="es">
@@ -385,11 +388,12 @@ $meta_description = rip_tags($meta_description);
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<meta name="robots" content="noindex, nofollow" />
 	<meta name="title" content="<?php echo ($meta_title); ?>" />
 	<meta name="description" content="<?php echo $meta_description; ?>"/>
 
     <title><?php echo ($meta_title); ?></title>
-	<link rel="canonical" href="<?php echo mb_strtolower($pagina_actual);?>" />
+	<link rel="canonical" href="<?php echo mb_strtolower($pagina_nocontrabando);?>" />
 
 	<meta property="og:locale" content="es_ES" />
 	<meta property="og:type" content="website" />
